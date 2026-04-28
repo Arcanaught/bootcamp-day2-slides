@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Title Slide</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .slide-scaler {
+      width: 1024px;
+      height: 768px;
+      transform-origin: center center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes titleGlow {
+      0%   { color: #007a40; text-shadow: 0 0 6px #007a40; }
+      50%  { color: #00e876; text-shadow: 0 0 24px #00e876, 0 0 48px #00d96688; }
+      100% { color: #007a40; text-shadow: 0 0 6px #007a40; }
+    }
+
+    .slide {
+      width: 1024px;
+      height: 768px;
+      background: linear-gradient(180deg, #1c1c1c 0%, #0a0a0a 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 8px 48px rgba(0,167,88,0.15);
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: #00A758;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: #00A758;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.0;
+      color: #00A758;
+      animation: titleGlow 3s ease-in-out infinite;
+      margin-bottom: 28px;
+      max-width: 780px;
+    }
+
+    .title-rule {
+      width: 64px;
+      height: 2px;
+      background: #00A758;
+      margin: 0 auto 28px;
+      opacity: 0.5;
+    }
+
+    .subtitle {
+      font-size: 22px;
+      color: #aaa;
+      font-weight: 400;
+      max-width: 600px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #444;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .bcg-logo {
+      position: absolute;
+      bottom: 28px;
+      right: 48px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .bcg-logo-mark {
+      width: 20px;
+      height: 20px;
+      background: #00A758;
+    }
+
+    .bcg-logo-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #333;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .slide-num {
+      position: absolute;
+      bottom: 30px;
+      left: 48px;
+      font-size: 11px;
+      color: #2a2a2a;
+      letter-spacing: 1px;
+    }
+  </style>
+  <script>
+    function scaleSlide() {
+      const scaler = document.querySelector('.slide-scaler');
+      const scale = Math.min(window.innerWidth / 1024, window.innerHeight / 768, 1);
+      scaler.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleSlide);
+    window.addEventListener('load', scaleSlide);
+  </script>
+</head>
+<body>
+  <div class="slide-scaler">
+    <div class="slide">
+
+      <div class="eyebrow">BCG Forward Development</div>
+      <h1>Presentation<br>Title Here</h1>
+      <div class="title-rule"></div>
+      <div class="subtitle">Subtitle or key framing statement goes here</div>
+      <div class="meta">Cameron Bard &nbsp;·&nbsp; April 2026</div>
+
+      <div class="bcg-logo">
+        <div class="bcg-logo-mark"></div>
+        <span class="bcg-logo-text">BCG FD</span>
+      </div>
+      <div class="slide-num">01</div>
+
+    </div>
+  </div>
+</body>
+</html>
