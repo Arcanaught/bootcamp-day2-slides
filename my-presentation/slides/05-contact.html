@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Cameron Bard – Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .slide-scaler {
+      width: 1024px;
+      height: 768px;
+      transform-origin: center center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Beam sweeps right → left, continuous loop */
+    @keyframes sweep {
+      0%   { background-position: 220% center; }
+      100% { background-position: -220% center; }
+    }
+
+    .slide {
+      width: 1024px;
+      height: 768px;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    /* Invisible at rest — only the beam reveals the text */
+    .sweep {
+      background: linear-gradient(90deg,
+        transparent 0%,
+        transparent 40%,
+        #bf00ff 46%,
+        #00e5ff 49%,
+        #ffffff 50%,
+        #00e5ff 51%,
+        #bf00ff 54%,
+        transparent 60%,
+        transparent 100%
+      );
+      background-size: 400% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: sweep 28s linear infinite;
+    }
+
+    .initials {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 200px;
+      font-weight: 900;
+      letter-spacing: 24px;
+      line-height: 1;
+      margin-bottom: 48px;
+      text-indent: 24px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: #ffffff08;
+      margin-bottom: 48px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .contact-line {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+    .contact-line::before {
+      content: '> ';
+      opacity: 0.3;
+      -webkit-text-fill-color: #ffffff30;
+    }
+  </style>
+  <script>
+    function scaleSlide() {
+      const scaler = document.querySelector('.slide-scaler');
+      const scale = Math.min(window.innerWidth / 1024, window.innerHeight / 768, 1);
+      scaler.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleSlide);
+    window.addEventListener('load', scaleSlide);
+  </script>
+</head>
+<body>
+  <div class="slide-scaler">
+    <div class="slide">
+
+      <div class="initials sweep">CB</div>
+
+      <div class="divider"></div>
+
+      <div class="contact-info">
+        <div class="contact-line sweep">865-804-3994</div>
+        <div class="contact-line sweep">cameronrbard@gmail.com</div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
