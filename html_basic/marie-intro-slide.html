@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Marie – Intro Slide</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0a0300;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .slide-scaler {
+      width: 1024px;
+      height: 768px;
+      transform-origin: center center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes nameGlow {
+      0%   { color: #B5600A; text-shadow: 0 0 6px #B5600A; }
+      50%  { color: #F5A835; text-shadow: 0 0 20px #F5A835, 0 0 40px #D4780A99; }
+      100% { color: #B5600A; text-shadow: 0 0 6px #B5600A; }
+    }
+
+    @keyframes flicker {
+      0%,100% { opacity: 1; }
+      45%     { opacity: 0.85; }
+      50%     { opacity: 1; }
+      80%     { opacity: 0.9; }
+    }
+
+    .slide {
+      width: 1024px;
+      height: 768px;
+      /* warm dark brown — like a back-lit stage */
+      background: radial-gradient(ellipse at 50% 30%, #2a1200 0%, #130800 55%, #060200 100%);
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+      box-shadow: 0 8px 64px rgba(212,120,10,0.25);
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    /* subtle sunburst rings in the background */
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: transparent;
+      box-shadow:
+        0 0 0 1px rgba(212,120,10,0.06),
+        0 0 0 60px rgba(212,120,10,0.03),
+        0 0 0 120px rgba(212,120,10,0.025),
+        0 0 0 200px rgba(212,120,10,0.015);
+      pointer-events: none;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* ── Header ── */
+    .header {
+      padding: 32px 48px 24px;
+      border-bottom: 2px solid #D4780A;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-left h1 {
+      font-size: 42px;
+      font-weight: 700;
+      color: #D4780A;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      animation: nameGlow 3s ease-in-out infinite;
+    }
+
+    .header-left .role {
+      font-size: 13px;
+      color: #C4700A;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 6px;
+      opacity: 0.75;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 12px;
+      color: #6B4010;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Body ── */
+    .body {
+      padding: 26px 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #D4780A;
+      margin-bottom: 8px;
+    }
+
+    .intro-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #C8A880;
+      margin-bottom: 20px;
+    }
+
+    .background-box {
+      border-left: 2px solid #2a1500;
+      padding-left: 14px;
+      margin-bottom: 14px;
+    }
+
+    .background-box.accent {
+      border-left-color: #D4780A;
+      box-shadow: 2px 0 16px rgba(212,120,10,0.08);
+    }
+
+    .background-box p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #9A7040;
+    }
+
+    /* Skills */
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .skills-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .skill-icon {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #D4780A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      box-shadow: 0 0 8px rgba(212,120,10,0.25);
+    }
+
+    .skill-icon svg {
+      width: 12px;
+      height: 12px;
+      stroke: #D4780A;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .skill-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #E8C080;
+    }
+
+    .skill-desc {
+      font-size: 11px;
+      color: #7A5828;
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 13px 48px;
+      background: #050200;
+      border-top: 1px solid #1e0d00;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .contact-links a {
+      font-size: 11px;
+      color: #5A3810;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-links a:hover {
+      color: #D4780A;
+    }
+
+    .bcg-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bcg-logo-mark {
+      width: 20px;
+      height: 20px;
+      background: #D4780A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bcg-logo-mark svg {
+      width: 10px;
+      height: 10px;
+      fill: #000;
+    }
+
+    .bcg-logo-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #4A2E08;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  </style>
+  <script>
+    function scaleSlide() {
+      const scaler = document.querySelector('.slide-scaler');
+      const scaleX = window.innerWidth / 1024;
+      const scaleY = window.innerHeight / 768;
+      const scale = Math.min(scaleX, scaleY, 1);
+      scaler.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleSlide);
+    window.addEventListener('load', scaleSlide);
+  </script>
+</head>
+<body>
+  <div class="slide-scaler">
+  <div class="slide">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <div class="name-row">
+          <h1>Marie</h1>
+
+          <!-- Horse silhouette -->
+          <svg width="44" height="38" viewBox="0 0 44 38" fill="none">
+            <ellipse cx="22" cy="26" rx="13" ry="7" fill="#D4780A" opacity="0.85"/>
+            <path d="M 30,20 Q 35,12 33,6" stroke="#D4780A" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="34" cy="5" rx="4" ry="3" fill="#D4780A"/>
+            <path d="M 31,8 Q 29,14 30,20" stroke="#F5A835" stroke-width="1.5" opacity="0.7" stroke-linecap="round"/>
+            <path d="M 33,2 L 35,0 L 36,3" fill="#D4780A"/>
+            <path d="M 29,32 L 27,38" stroke="#D4780A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 25,33 L 24,38" stroke="#D4780A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 15,32 L 14,38" stroke="#D4780A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 11,31 L 10,38" stroke="#D4780A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 9,24 Q 3,26 4,32" stroke="#F5A835" stroke-width="1.5" opacity="0.7" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Electric guitar silhouette -->
+          <svg width="32" height="48" viewBox="0 0 32 48" fill="none">
+            <!-- body lower bout -->
+            <ellipse cx="16" cy="38" rx="10" ry="8" fill="#D4780A" opacity="0.9">
+              <animate attributeName="opacity" values="0.9;1;0.75;1;0.9" dur="3s" repeatCount="indefinite"/>
+            </ellipse>
+            <!-- body upper bout -->
+            <ellipse cx="16" cy="28" rx="7" ry="6" fill="#D4780A" opacity="0.85"/>
+            <!-- waist cutout -->
+            <rect x="9" y="32" width="14" height="3" fill="#120600"/>
+            <!-- neck -->
+            <rect x="14.5" y="6" width="3" height="22" rx="1" fill="#C4700A"/>
+            <!-- headstock -->
+            <path d="M 13,6 Q 12,2 14,1 L 18,1 Q 20,2 19,6 Z" fill="#B56008"/>
+            <!-- tuning pegs -->
+            <circle cx="12" cy="3" r="1.2" fill="#F5A835"/>
+            <circle cx="12" cy="5.5" r="1.2" fill="#F5A835"/>
+            <circle cx="20" cy="3" r="1.2" fill="#F5A835"/>
+            <circle cx="20" cy="5.5" r="1.2" fill="#F5A835"/>
+            <!-- strings glow -->
+            <line x1="15" y1="6" x2="15" y2="28" stroke="#F5A835" stroke-width="0.4" opacity="0.5"/>
+            <line x1="16" y1="6" x2="16" y2="28" stroke="#F5A835" stroke-width="0.4" opacity="0.5"/>
+            <line x1="17" y1="6" x2="17" y2="28" stroke="#F5A835" stroke-width="0.4" opacity="0.5"/>
+            <!-- sound hole / pickup -->
+            <ellipse cx="16" cy="36" rx="3" ry="2" fill="#0a0300" stroke="#F5A835" stroke-width="0.5" opacity="0.6"/>
+          </svg>
+
+          <!-- Saxophone silhouette -->
+          <svg width="30" height="48" viewBox="0 0 30 48" fill="none">
+            <!-- bell (wide bottom) -->
+            <ellipse cx="10" cy="42" rx="9" ry="4.5" fill="#D4780A" opacity="0.8">
+              <animate attributeName="opacity" values="0.8;1;0.65;1;0.8" dur="2.8s" repeatCount="indefinite"/>
+            </ellipse>
+            <!-- body curve -->
+            <path d="M 18,42 Q 22,38 22,28 Q 22,18 18,12 Q 15,6 14,3" stroke="#D4780A" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- neck bend up -->
+            <path d="M 14,3 Q 16,0 20,1" stroke="#C4700A" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- mouthpiece -->
+            <path d="M 20,1 L 24,0" stroke="#B56008" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- keys (small circles) -->
+            <circle cx="21" cy="14" r="1.8" fill="none" stroke="#F5A835" stroke-width="0.8" opacity="0.7"/>
+            <circle cx="21" cy="21" r="1.8" fill="none" stroke="#F5A835" stroke-width="0.8" opacity="0.7"/>
+            <circle cx="20" cy="28" r="1.8" fill="none" stroke="#F5A835" stroke-width="0.8" opacity="0.7"/>
+            <circle cx="18" cy="35" r="1.8" fill="none" stroke="#F5A835" stroke-width="0.8" opacity="0.7"/>
+          </svg>
+
+        </div>
+        <div class="role">Software PM &nbsp;·&nbsp; Anduril Industries &nbsp;·&nbsp; Skunk Works Alum &nbsp;·&nbsp; Rockstar</div>
+      </div>
+      <div class="header-right">
+        BCG Forward Development<br>
+        April 2026
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="body">
+
+      <div class="left-col">
+        <div class="section-label">Introduction</div>
+        <p class="intro-text">
+          Software Program Manager at Anduril Industries and former Skunk Works software engineer —
+          yes, that Skunk Works. Fluent in guitar, saxophone, and telling engineers
+          exactly how behind they are. Keeps programs on time, horses happy,
+          and her fiancé appropriately humbled.
+        </p>
+
+        <div class="background-box accent">
+          <div class="section-label">Background</div>
+          <p>
+            Software Engineering · Lockheed Martin Skunk Works ·
+            Software Program Management · Anduril Industries ·
+            Defense tech, autonomous systems, and classified things
+            she absolutely cannot tell you about.
+          </p>
+        </div>
+
+        <div class="background-box">
+          <div class="section-label">Interests</div>
+          <p>
+            Horses — loyal, majestic, don't miss deadlines.
+            Guitar &amp; saxophone — because some people unwind with wine;
+            Marie shreds. Also: her badass fiancé.
+          </p>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="section-label">Key Skills</div>
+        <ul class="skills-list">
+          <li>
+            <div class="skill-icon">
+              <!-- whip arc -->
+              <svg viewBox="0 0 12 12">
+                <path d="M 1,2 Q 8,1 10,6 Q 11,9 8,11"/>
+                <line x1="8" y1="11" x2="11" y2="12"/>
+              </svg>
+            </div>
+            <div class="skill-content">
+              <div class="skill-name">Cracking the Whip</div>
+              <div class="skill-desc">Engineers ship faster when Marie checks in</div>
+            </div>
+          </li>
+          <li>
+            <div class="skill-icon">
+              <!-- org chart -->
+              <svg viewBox="0 0 12 12">
+                <rect x="4" y="0" width="4" height="3" rx="0.5"/>
+                <line x1="6" y1="3" x2="6" y2="5"/>
+                <line x1="2" y1="5" x2="10" y2="5"/>
+                <rect x="0" y="5" width="4" height="3" rx="0.5"/>
+                <rect x="8" y="5" width="4" height="3" rx="0.5"/>
+                <line x1="2" y1="5" x2="2" y2="8"/>
+                <line x1="10" y1="5" x2="10" y2="8"/>
+              </svg>
+            </div>
+            <div class="skill-content">
+              <div class="skill-name">Program Management</div>
+              <div class="skill-desc">Roadmaps, milestones, zero slippage</div>
+            </div>
+          </li>
+          <li>
+            <div class="skill-icon">
+              <!-- guitar strings / music waves -->
+              <svg viewBox="0 0 12 12">
+                <path d="M 2,6 Q 4,3 6,6 Q 8,9 10,6"/>
+                <line x1="1" y1="3" x2="11" y2="3"/>
+                <line x1="1" y1="9" x2="11" y2="9"/>
+              </svg>
+            </div>
+            <div class="skill-content">
+              <div class="skill-name">Guitar &amp; Saxophone</div>
+              <div class="skill-desc">Can shred and honk — sometimes simultaneously</div>
+            </div>
+          </li>
+          <li>
+            <div class="skill-icon">
+              <!-- chip / circuit for software -->
+              <svg viewBox="0 0 12 12">
+                <rect x="3" y="3" width="6" height="6" rx="0.5"/>
+                <line x1="5" y1="0" x2="5" y2="3"/>
+                <line x1="7" y1="0" x2="7" y2="3"/>
+                <line x1="5" y1="9" x2="5" y2="12"/>
+                <line x1="7" y1="9" x2="7" y2="12"/>
+                <line x1="0" y1="5" x2="3" y2="5"/>
+                <line x1="0" y1="7" x2="3" y2="7"/>
+                <line x1="9" y1="5" x2="12" y2="5"/>
+                <line x1="9" y1="7" x2="12" y2="7"/>
+              </svg>
+            </div>
+            <div class="skill-content">
+              <div class="skill-name">Skunk Works Software</div>
+              <div class="skill-desc">Built things she legally cannot describe</div>
+            </div>
+          </li>
+          <li>
+            <div class="skill-icon">
+              <!-- basketball hoop -->
+              <svg viewBox="0 0 12 12">
+                <circle cx="6" cy="4" r="3"/>
+                <line x1="3" y1="4" x2="9" y2="4"/>
+                <line x1="6" y1="1" x2="6" y2="7"/>
+                <line x1="2" y1="8" x2="10" y2="8"/>
+                <line x1="3" y1="8" x2="2" y2="12"/>
+                <line x1="9" y1="8" x2="10" y2="12"/>
+              </svg>
+            </div>
+            <div class="skill-content">
+              <div class="skill-name">Dunking On Cameron</div>
+              <div class="skill-desc">Consistent, accurate, and deeply satisfying</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="contact-links">
+        <a href="#">marie@anduril.com</a>
+        <a href="#">linkedin.com/in/marie</a>
+      </div>
+      <div class="bcg-logo">
+        <div class="bcg-logo-mark">
+          <svg viewBox="0 0 10 10"><rect width="10" height="10"/></svg>
+        </div>
+        <span class="bcg-logo-text">BCG FD</span>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</body>
+</html>
